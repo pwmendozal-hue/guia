@@ -1,120 +1,123 @@
-function verInicio() {
-  const texto = "Archivo externo app.js funcionando.";
-  console.log(texto);
-  document.getElementById("res-inicio").textContent = texto;
+function probarPrevia() {
+  const msg = "Enlace con app.js activo.";
+  console.log(msg);
+  document.getElementById("res-previa").textContent = msg;
 }
 
-function verVariables() {
-  const planBase = "Fibra 200";
-  let velocidadMbps = 200;
+function probarVariables() {
+  const servicio = "Fibra óptica";
+  let megas = 100;
   let activo = true;
-  let observacion = null;
-  let pendiente;
+  let nota = null;
+  let sinDato;
 
-  velocidadMbps = 300;
+  megas = 200;
 
-  console.log({ planBase, velocidadMbps, activo, observacion, pendiente });
+  console.log({ servicio, megas, activo, nota, sinDato });
   document.getElementById("res-variables").innerHTML =
-    `planBase: ${planBase} (${typeof planBase})<br>` +
-    `velocidadMbps: ${velocidadMbps} (${typeof velocidadMbps})<br>` +
+    `servicio: ${servicio} (${typeof servicio})<br>` +
+    `megas: ${megas} (${typeof megas})<br>` +
     `activo: ${activo} (${typeof activo})<br>` +
-    `observacion: ${observacion}<br>` +
-    `pendiente: ${pendiente} (${typeof pendiente})`;
+    `nota: ${nota}<br>` +
+    `sinDato: ${sinDato} (${typeof sinDato})`;
 }
 
-function verAritmeticos() {
-  let mensualidad = 25;
-  let meses = 4;
-  let total = mensualidad * meses;
-  let conDescuento = total - 15;
-  let mitad = conDescuento / 2;
-  let resto = 10 % 3;
-  let potencia = 2 ** 4;
-  let contador = 5;
-  contador++;
-  let sumaUno = contador;
-  contador--;
+function probarAritmeticos() {
+  let tarifa = 20;
+  let meses = 3;
+  let total = tarifa * meses;
+  let rebaja = total - 5;
+  let promedio = (rebaja / 3).toFixed(2);
+  let residuo = 7 % 2;
+  let potencia = 2 ** 3;
+  let x = 4;
+  x++;
+  let inc = x;
+  x--;
 
-  console.log({ total, conDescuento, mitad, resto, potencia, sumaUno, contador });
+  console.log({ total, rebaja, promedio, residuo, potencia, inc, dec: x });
   document.getElementById("res-aritmeticos").innerHTML =
-    `total (*): ${total}<br>` +
-    `conDescuento (-): ${conDescuento}<br>` +
-    `mitad (/): ${mitad}<br>` +
-    `resto (%): ${resto} | potencia (**): ${potencia}<br>` +
-    `++: ${sumaUno} | --: ${contador}`;
+    `total (*): ${total} | rebaja (-): ${rebaja}<br>` +
+    `promedio (/): ${promedio} | residuo (%): ${residuo}<br>` +
+    `potencia (**): ${potencia} | ++: ${inc} | --: ${x}`;
 }
 
-function verLogicos() {
-  let potenciaDbm = -18;
-  let solvente = true;
-  let corteZona = false;
+function probarLogicos() {
+  let senal = -17;
+  let alDia = true;
+  let falla = false;
 
-  let servicioOk = (potenciaDbm >= -24 && potenciaDbm <= -12) && solvente;
-  let revisarLinea = corteZona || (potenciaDbm < -24);
-  let sinCorte = !corteZona;
+  let ok = (senal >= -24 && senal <= -12) && alDia;
+  let alerta = falla || (senal < -25);
+  let sinFalla = !falla;
 
-  console.log({ servicioOk, revisarLinea, sinCorte });
+  console.log({ ok, alerta, sinFalla });
   document.getElementById("res-logicos").innerHTML =
-    `&& (servicioOk): ${servicioOk}<br>` +
-    `|| (revisarLinea): ${revisarLinea}<br>` +
-    `! (sinCorte): ${sinCorte}`;
+    `&& (ok): ${ok}<br>` +
+    `|| (alerta): ${alerta}<br>` +
+    `! (sinFalla): ${sinFalla}`;
 }
 
-function verCondicion() {
-  const dbm = Number(document.getElementById("dbmInput").value);
-  let estado = "";
+function probarCondicion() {
+  const dbm = Number(document.getElementById("inputCond").value);
+  let mensaje = "";
 
   if (dbm >= -22 && dbm <= -12) {
-    estado = "Señal normal";
+    mensaje = "Nivel adecuado";
   } else if (dbm < -22 && dbm >= -27) {
-    estado = "Señal baja, revisar";
+    mensaje = "Nivel bajo";
   } else {
-    estado = "Fuera de rango";
+    mensaje = "Nivel crítico";
   }
 
-  console.log(dbm, "->", estado);
-  document.getElementById("res-condiciones").textContent = `${dbm} dBm: ${estado}`;
+  console.log(dbm, "->", mensaje);
+  document.getElementById("res-condiciones").textContent = `${dbm}: ${mensaje}`;
 }
 
-function verSwitch() {
-  const tipo = document.getElementById("tipoSelect").value;
-  let respuesta = "";
+function probarSwitch() {
+  const opcion = document.getElementById("selectSwitch").value;
+  let texto = "";
 
-  switch (tipo) {
-    case "hogar":
-      respuesta = "Atención residencial";
+  switch (opcion) {
+    case "basico":
+      texto = "Plan inicial";
       break;
-    case "pyme":
-      respuesta = "Atención comercial";
+    case "intermedio":
+      texto = "Plan intermedio";
       break;
     default:
-      respuesta = "Tipo no especificado";
+      texto = "Sin categoría";
   }
 
-  console.log(tipo, "->", respuesta);
-  document.getElementById("res-switch").textContent = respuesta;
+  console.log(opcion, "->", texto);
+  document.getElementById("res-switch").textContent = texto;
 }
 
-let equipos = ["Equipo 1", "Equipo 2", "Equipo 3"];
-let nroExtra = 4;
+let lista = ["Uno", "Dos", "Tres"];
+let cont = 4;
 
-function pintarEquipos() {
-  let lista = [];
-  for (let i = 0; i < equipos.length; i++) {
-    lista.push(`[${i}] ${equipos[i]}`);
+function mostrarArray() {
+  let items = [];
+  for (let i = 0; i < lista.length; i++) {
+    items.push(`[${i}] ${lista[i]}`);
   }
-  console.log("Array:", equipos, "Length:", equipos.length);
+  console.log("Array:", lista, "Length:", lista.length);
   document.getElementById("res-arrays").innerHTML =
-    `Cantidad (.length): ${equipos.length}<br>` +
-    `Primero [0]: ${equipos[0] || "ninguno"}<br>` +
-    `Elementos: ${lista.join(", ") || "vacío"}`;
+    `.length: ${lista.length} | [0]: ${lista[0] || "vacío"}<br>` +
+    `${items.join(", ") || "Sin elementos"}`;
 }
 
-function agregarElemento() {
-  equipos.push(`Eq ${nroExtra++}`);
-  pintarEquipos();
+function pushArray() {
+  lista.push(`Item ${cont++}`);
+  mostrarArray();
 }
 
+function popArray() {
+  lista.pop();
+  mostrarArray();
+}
+
+mostrarArray();
 function quitarElemento() {
   equipos.pop();
   pintarEquipos();
