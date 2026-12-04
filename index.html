@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundamentos de JavaScript</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">JavaScript Básico</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Cómo agregar JS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#variables">1. Variables</a></li>
+          <li class="nav-item"><a class="nav-link" href="#aritmeticos">2. Aritméticos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#logicos">3. Lógicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#condiciones">4. If / Else</a></li>
+          <li class="nav-item"><a class="nav-link" href="#switch">5. Switch</a></li>
+          <li class="nav-item"><a class="nav-link" href="#arrays">6. Arrays</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-white border-bottom py-4 mb-4">
+    <div class="container">
+      <h1 class="h3 mb-1">Guía de Fundamentos de JavaScript</h1>
+      <p class="text-muted mb-0">Explicación corta, código de ejemplo y resultado en pantalla y consola (F12).</p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- SECCIÓN PREVIA -->
+    <section id="inicio" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">Cómo agregar JavaScript a un HTML</h2>
+        <p>
+          Puedes poner JavaScript de tres formas: dentro de <code>&lt;script&gt;</code> en el <code>&lt;head&gt;</code> (mejor con <code>defer</code> para no frenar la carga), dentro de <code>&lt;script&gt;</code> al final del <code>&lt;body&gt;</code> (cuando ya cargó el HTML), o en un archivo aparte con <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>. El archivo externo conviene cuando el código crece o quieres mantener el proyecto ordenado.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>&lt;!-- Al final del body --&gt;
+&lt;script&gt;
+  console.log("Hola desde el body");
+&lt;/script&gt;
+
+&lt;!-- Archivo externo --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div id="res-inicio">Listo para probar.</div>
+              <button class="btn btn-sm btn-dark mt-2" onclick="verInicio()">Probar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. VARIABLES -->
+    <section id="variables" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">1. Declaración de variables</h2>
+        <p>
+          <code>const</code> se usa para valores fijos que no vas a reasignar; <code>let</code> para valores que sí pueden cambiar dentro de un bloque; <code>var</code> es la forma vieja y hoy se evita porque tiene alcance de función y puede dar errores. Los nombres van en <em>camelCase</em>, empiezan con letra, <code>_</code> o <code>$</code>, sin espacios ni palabras reservadas. Tipos básicos: texto (string), número (number), booleano (true/false), <code>null</code> y <code>undefined</code>.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>const planBase = "Fibra 200";
+let velocidadMbps = 200;
+let activo = true;
+let observacion = null;
+let pendiente;
+
+velocidadMbps = 300;</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div id="res-variables">Sin ejecutar todavía.</div>
+              <button class="btn btn-sm btn-dark mt-2" onclick="verVariables()">Ejecutar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OPERADORES ARITMÉTICOS -->
+    <section id="aritmeticos" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">2. Operadores aritméticos</h2>
+        <p>
+          Sirven para hacer cuentas: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), división (<code>/</code>), residuo de división (<code>%</code>), potencia (<code>**</code>), sumar 1 (<code>++</code>) y restar 1 (<code>--</code>).
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>let mensualidad = 25;
+let meses = 4;
+let total = mensualidad * meses; // 100
+let conDescuento = total - 15;   // 85
+let mitad = conDescuento / 2;    // 42.5
+let resto = 10 % 3;              // 1
+let potencia = 2 ** 4;           // 16
+let contador = 5;
+contador++;                      // 6
+contador--;                      // 5</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div id="res-aritmeticos">Sin ejecutar todavía.</div>
+              <button class="btn btn-sm btn-dark mt-2" onclick="verAritmeticos()">Calcular</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OPERADORES LÓGICOS -->
+    <section id="logicos" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">3. Operadores lógicos</h2>
+        <p>
+          Junto con comparaciones (<code>&gt;=</code>, <code>&lt;=</code>, <code>===</code>), <code>&amp;&amp;</code> pide que todo sea verdadero, <code>||</code> pide que al menos uno sea verdadero, y <code>!</code> niega el resultado.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>let potenciaDbm = -18;
+let solvente = true;
+let corteZona = false;
+
+let servicioOk = (potenciaDbm &gt;= -24 &amp;&amp; potenciaDbm &lt;= -12) &amp;&amp; solvente;
+let revisarLinea = corteZona || (potenciaDbm &lt; -24);
+let sinCorte = !corteZona;</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div id="res-logicos">Sin ejecutar todavía.</div>
+              <button class="btn btn-sm btn-dark mt-2" onclick="verLogicos()">Evaluar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONDICIONES SIMPLES -->
+    <section id="condiciones" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">4. Condiciones simples (if, else if, else)</h2>
+        <p>
+          Evalúan una condición y ejecutan el bloque que corresponda. Si no se cumple el primero, pasa al <code>else if</code> y, si nada aplica, entra al <code>else</code>.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>if (dbm &gt;= -22 &amp;&amp; dbm &lt;= -12) {
+  estado = "Señal normal";
+} else if (dbm &lt; -22 &amp;&amp; dbm &gt;= -27) {
+  estado = "Señal baja, revisar";
+} else {
+  estado = "Fuera de rango";
+}</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div class="input-group input-group-sm mb-2">
+                <span class="input-group-text">dBm</span>
+                <input type="number" id="dbmInput" class="form-control" value="-18">
+                <button class="btn btn-dark" onclick="verCondicion()">Revisar</button>
+              </div>
+              <div id="res-condiciones">Ingresa un número y pulsa Revisar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SWITCH -->
+    <section id="switch" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">5. Estructura switch y case</h2>
+        <p>
+          Compara un valor contra distintos casos (<code>case</code>). Cada caso termina con <code>break</code> para no seguir bajando, y <code>default</code> se ejecuta si ninguno coincide.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>switch (tipo) {
+  case "hogar":
+    respuesta = "Atención residencial";
+    break;
+  case "pyme":
+    respuesta = "Atención comercial";
+    break;
+  default:
+    respuesta = "Tipo no especificado";
+}</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div class="input-group input-group-sm mb-2">
+                <select id="tipoSelect" class="form-select">
+                  <option value="hogar">hogar</option>
+                  <option value="pyme">pyme</option>
+                  <option value="otro">otro</option>
+                </select>
+                <button class="btn btn-dark" onclick="verSwitch()">Probar</button>
+              </div>
+              <div id="res-switch">Elige una opción y pulsa Probar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ARRAYS -->
+    <section id="arrays" class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title">6. Manejo de arrays</h2>
+        <p>
+          Un array guarda varios datos en una lista ordenada empezando en el índice <code>0</code>. Con <code>.length</code> sabes cuántos tiene, <code>.push()</code> añade al final, <code>.pop()</code> quita el último, y con un bucle puedes recorrerlos.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+<pre class="codigo"><code>let equipos = ["Equipo 1", "Equipo 2", "Equipo 3"];
+equipos[0];          // "Equipo 1"
+equipos.length;      // 3
+equipos.push("Eq 4");
+equipos.pop();
+
+for (let i = 0; i &lt; equipos.length; i++) {
+  console.log(equipos[i]);
+}</code></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="resultado">
+              <div id="res-arrays" class="mb-2"></div>
+              <button class="btn btn-sm btn-dark" onclick="agregarElemento()">.push()</button>
+              <button class="btn btn-sm btn-outline-dark" onclick="quitarElemento()">.pop()</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
